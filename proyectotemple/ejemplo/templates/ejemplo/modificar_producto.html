@@ -1,0 +1,77 @@
+<!-- Define el tipo de documento como HTML5 -->
+<!DOCTYPE html>
+
+<!-- Abre la etiqueta HTML y establece el idioma de la página como español -->
+<html lang="es">
+
+<head>
+    <!-- Establece la codificación de caracteres como UTF-8, lo que permite usar caracteres especiales como tildes y eñes -->
+    <meta charset="UTF-8">
+
+    <!-- Ya no se incluyen archivos de estilo ni librerías estáticas -->
+    
+    <!-- Configura la página para que sea adaptable a dispositivos móviles (responsive design) -->
+    <!-- Establece el ancho de la página como el del dispositivo y una escala inicial de 1.0 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Establece el título de la página, que aparece en la pestaña del navegador -->
+    <title>Modificar Producto</title>
+    
+    <!-- Ya no se vincula ninguna hoja de estilo -->
+</head>
+
+<body>
+    <!-- Cabecera de la página -->
+    <header>
+        <!-- Título principal de la página -->
+        <h1>Modificar Producto</h1>
+    </header>
+    
+    <!-- Sección que contiene el formulario para modificar un producto -->
+    <section>
+        <!-- El formulario utiliza el método POST para enviar los datos al servidor -->
+        <form method="POST">
+            <!-- El token CSRF es necesario para evitar ataques de falsificación de solicitudes -->
+            {% csrf_token %}
+            
+            <!-- Etiqueta para el campo de nombre del producto -->
+            <label for="nombre">Nombre:</label>
+            <!-- Campo de texto donde el usuario puede modificar el nombre del producto -->
+            <!-- El valor por defecto es el nombre actual del producto obtenido de la base de datos -->
+            <input type="text" id="nombre" name="nombre" value="{{ producto.nombre }}" required>
+            <!-- El atributo 'required' asegura que este campo debe ser completado antes de enviar el formulario -->
+            
+            <!-- Etiqueta para el campo de descripción del producto -->
+            <label for="descripcion">Descripción:</label>
+            <!-- Área de texto donde el usuario puede modificar la descripción del producto -->
+            <!-- El valor por defecto es la descripción actual del producto -->
+            <textarea id="descripcion" name="descripcion">{{ producto.descripcion }}</textarea>
+            
+            <!-- Etiqueta para el campo de cantidad disponible del producto -->
+            <label for="cantidad">Cantidad:</label>
+            <!-- Campo numérico donde el usuario puede modificar la cantidad disponible del producto -->
+            <!-- El valor por defecto es la cantidad actual del producto -->
+            <input type="number" id="cantidad" name="cantidad" value="{{ producto.cantidad }}" required>
+            <!-- El atributo 'required' asegura que este campo debe ser completado -->
+            
+            <!-- Etiqueta para el campo de precio del producto -->
+            <label for="precio">Precio:</label>
+            <!-- Campo numérico donde el usuario puede modificar el precio del producto -->
+            <!-- El valor por defecto es el precio actual del producto -->
+            <!-- El atributo 'step="0.01"' permite ingresar decimales -->
+            <input type="number" id="precio" name="precio" step="0.01" value="{{ producto.precio }}" required>
+            <!-- El atributo 'required' asegura que este campo debe ser completado -->
+            
+            <!-- Botón de envío del formulario -->
+            <button type="submit">Actualizar Producto</button>
+        </form>
+    </section>
+
+    <!-- Pie de página con un enlace para volver a la lista de productos -->
+    <footer>
+        <!-- Enlace que lleva a la página donde se listan todos los productos -->
+        <p><a href="{% url 'listar_productos' %}">Volver a la lista de productos</a></p>
+    </footer>
+</body>
+
+</html>

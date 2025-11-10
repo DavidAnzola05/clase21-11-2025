@@ -1,0 +1,85 @@
+<!-- Definir el tipo de documento como HTML5 -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Establecer la codificación de caracteres a UTF-8 para soportar caracteres especiales -->
+    <meta charset="UTF-8">
+
+    <!-- Hacer que la página sea responsiva, adaptándose al ancho de la pantalla del dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título de la página, que aparece en la pestaña del navegador -->
+    <title>Lista de Productos</title>
+    
+    <!-- Ya no se incluyen archivos de estilos -->
+</head>
+
+<body>
+    <!-- Cabecera de la página -->
+    <header>
+        <!-- Título principal de la página -->
+        <h1>Lista de Productos</h1>
+    </header>
+
+    <!-- Sección que contiene la tabla de productos -->
+    <section>
+        <!-- Tabla para mostrar la lista de productos -->
+        <table>
+            <!-- Encabezado de la tabla -->
+            <thead>
+                <tr>
+                    <!-- Títulos de las columnas de la tabla -->
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <!-- Cuerpo de la tabla donde se mostrarán los productos -->
+            <tbody>
+                <!-- Usamos un bucle de Django para recorrer los productos y mostrarlos en filas -->
+                {% for p in prod %}
+                <tr>
+                    <!-- Mostrar el nombre del producto -->
+                    <td>{{ p.nombre }}</td>
+                    
+                    <!-- Mostrar la descripción del producto -->
+                    <td>{{ p.descripcion }}</td>
+                    
+                    <!-- Mostrar la cantidad disponible del producto -->
+                    <td>{{ p.cantidad }}</td>
+                    
+                    <!-- Mostrar el precio del producto, con el símbolo '$' -->
+                    <td>${{ p.precio }}</td>
+                    
+                    <!-- Columna de acciones para modificar o eliminar el producto -->
+                    <td>
+                        <!-- Enlace para modificar el producto, redirige a la URL de modificación -->
+                        <!-- La URL usa el 'id' del producto para identificar cuál modificar -->
+                        <a href="{% url 'modificar_producto' p.id %}">Modificar</a>
+                        
+                        <!-- Enlace para eliminar el producto, con un mensaje de confirmación antes de eliminar -->
+                        <a href="{% url 'eliminar_producto' p.id %}" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">Eliminar</a>
+                    </td>
+                </tr>
+                <!-- Si no hay productos, mostrar un mensaje en la tabla -->
+                {% empty %}
+                <tr>
+                    <td colspan="5">No hay productos disponibles.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Pie de página con un enlace para agregar un nuevo producto -->
+    <footer>
+        <!-- Enlace que redirige a la página para agregar un nuevo producto -->
+        <p><a href="{% url 'agregar_producto' %}">Agregar un nuevo producto</a></p>
+    </footer>
+</body>
+
+</html>

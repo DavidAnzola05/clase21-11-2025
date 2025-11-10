@@ -1,0 +1,109 @@
+<!-- Define el tipo de documento como HTML5 -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Define la codificación de caracteres como UTF-8, para que se manejen correctamente caracteres especiales como tildes y eñes -->
+    <meta charset="UTF-8">
+
+    <!-- Configura la página para que sea adaptable a dispositivos móviles (responsive design) -->
+    <!-- Establece el ancho de la página como el del dispositivo y una escala inicial de 1.0 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Establece el título de la página, que aparecerá en la pestaña del navegador -->
+    <title>Agregar Producto</title>
+</head>
+
+<body>
+    <!-- Cabecera de la página -->
+    <header>
+        <!-- Título principal visible de la página -->
+        <h1>Agregar Producto</h1>
+    </header>
+
+    <!-- Sección que contiene el formulario para agregar un nuevo producto -->
+    <section>
+        <!-- El formulario usa el método POST para enviar los datos al servidor -->
+        <form method="POST">
+            <!-- Inserta el token CSRF necesario para proteger el formulario contra ataques -->
+            {% csrf_token %}
+            
+            <!-- Etiqueta para el campo de nombre del producto -->
+            <label for="nombre">Nombre:</label>
+            <!-- Campo de texto donde el usuario ingresa el nombre del producto -->
+            <input type="text" id="nombre" name="nombre" required>
+            <!-- El atributo 'required' asegura que el campo sea obligatorio -->
+            
+            <!-- Etiqueta para el campo de descripción del producto -->
+            <label for="descripcion">Descripción:</label>
+            <!-- Área de texto donde el usuario puede ingresar una descripción del producto -->
+            <textarea id="descripcion" name="descripcion"></textarea>
+            
+            <!-- Etiqueta para el campo de cantidad disponible del producto -->
+            <label for="cantidad">Cantidad:</label>
+            <!-- Campo numérico donde el usuario ingresa la cantidad disponible del producto -->
+            <input type="number" id="cantidad" name="cantidad" required>
+            <!-- El atributo 'required' asegura que este campo también debe ser completado -->
+            
+            <!-- Etiqueta para el campo de precio del producto -->
+            <label for="precio">Precio:</label>
+            <!-- Campo numérico donde el usuario ingresa el precio del producto -->
+            <!-- El atributo 'step="0.01"' permite que el precio sea un número con decimales -->
+            <input type="number" id="precio" name="precio" step="0.01" required>
+            <!-- El atributo 'required' asegura que este campo debe ser completado -->
+            
+            <!-- Botón para enviar el formulario -->
+            <button type="submit">Agregar Producto</button>
+        </form>
+    </section>
+
+    <!-- Sección que contiene la lista de productos -->
+    <section>
+        <!-- Título de la sección que muestra la lista de productos -->
+        <h2>Lista de Productos</h2>
+        
+        <!-- Tabla para mostrar los productos -->
+        <table>
+            <!-- Encabezado de la tabla -->
+            <thead>
+                <tr>
+                    <!-- Títulos de las columnas de la tabla -->
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <!-- Cuerpo de la tabla donde se mostrarán los productos -->
+            <tbody>
+                <!-- Bucle de Django para recorrer los productos y mostrarlos en filas -->
+                {% for producto in productos %}
+                    <tr>
+                        <!-- Mostrar el nombre del producto -->
+                        <td>{{ producto.nombre }}</td>
+                        <!-- Mostrar la descripción del producto -->
+                        <td>{{ producto.descripcion }}</td>
+                        <!-- Mostrar la cantidad disponible del producto -->
+                        <td>{{ producto.cantidad }}</td>
+                        <!-- Mostrar el precio del producto -->
+                        <td>{{ producto.precio }}</td>
+                    </tr>
+                <!-- Si no hay productos, mostrar un mensaje en la tabla -->
+                {% empty %}
+                    <tr>
+                        <!-- Colspan=4 asegura que el mensaje ocupe todo el ancho de la tabla -->
+                        <td colspan="4">No hay productos disponibles.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Pie de página con un enlace para volver a la lista de productos -->
+    <footer>
+        <!-- Enlace que redirige a la página de lista de productos -->
+        <p><a href="{% url 'listar_productos' %}">Volver a la lista de productos</a></p>
+    </footer>
+</body>
+
+</html>
